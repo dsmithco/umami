@@ -1,5 +1,6 @@
 'use client';
-import { Column, Grid, Loading, Row } from '@umami/react-zen';
+import { Column, Grid, Row } from '@umami/react-zen';
+import { WaterLoader } from '@/components/common/WaterLoader';
 import Script from 'next/script';
 import { useEffect } from 'react';
 import { MobileNav } from '@/app/(main)/MobileNav';
@@ -32,7 +33,7 @@ export function App({ children }) {
   }, [teamId, teamError, router]);
 
   if (isLoading || !config || (teamId && isTeamLoading)) {
-    return <Loading placement="absolute" />;
+    return <WaterLoader />;
   }
 
   if (error) {

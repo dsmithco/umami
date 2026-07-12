@@ -1,15 +1,5 @@
-import {
-  Button,
-  Column,
-  Form,
-  FormField,
-  FormSubmitButton,
-  Icon,
-  Label,
-  Loading,
-  Row,
-  TextField,
-} from '@umami/react-zen';
+import { Button, Column, Form, FormField, FormSubmitButton, Icon, Label, Row, TextField } from '@umami/react-zen';
+import { WaterLoader } from '@/components/common/WaterLoader';
 import { useEffect, useState } from 'react';
 import { useConfig, useMessages, usePixelQuery } from '@/components/hooks';
 import { useUpdateQuery } from '@/components/hooks/queries/useUpdateQuery';
@@ -71,7 +61,7 @@ export function PixelEditForm({
   }, [data]);
 
   if (pixelId && isLoading) {
-    return <Loading placement="absolute" />;
+    return <WaterLoader />;
   }
 
   return (

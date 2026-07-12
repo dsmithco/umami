@@ -1,5 +1,6 @@
 'use client';
-import { Column, Loading } from '@umami/react-zen';
+import { Column } from '@umami/react-zen';
+import { WaterLoader } from '@/components/common/WaterLoader';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { useLoginQuery } from '@/components/hooks';
@@ -16,7 +17,7 @@ export function LoginPage() {
   }, [user, router]);
 
   if (isLoading || user) {
-    return <Loading placement="absolute" />;
+    return <WaterLoader />;
   }
 
   return (

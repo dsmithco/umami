@@ -1,5 +1,6 @@
 'use client';
-import { Loading, useToast } from '@umami/react-zen';
+import { useToast } from '@umami/react-zen';
+import { WaterLoader } from '@/components/common/WaterLoader';
 import { createContext, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { v4 as uuid } from 'uuid';
 import { useApi, useMessages, useModified, useNavigation } from '@/components/hooks';
@@ -142,7 +143,7 @@ export function BoardProvider({
   }, [mutateAsync, toast, t, labels.untitled, messages.saved, touch, router, renderUrl]);
 
   if (boardId && isFetching && isLoading) {
-    return <Loading placement="absolute" />;
+    return <WaterLoader />;
   }
 
   return (

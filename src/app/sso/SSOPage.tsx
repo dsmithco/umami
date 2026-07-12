@@ -1,5 +1,6 @@
 'use client';
-import { Loading } from '@umami/react-zen';
+import {  } from '@umami/react-zen';
+import { WaterLoader } from '@/components/common/WaterLoader';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 import { setClientAuthToken } from '@/lib/client';
@@ -28,5 +29,5 @@ export function SSOPage() {
     }
   }, [router, url, token]);
 
-  return <Loading placement="absolute" />;
+  return <WaterLoader />;
 }

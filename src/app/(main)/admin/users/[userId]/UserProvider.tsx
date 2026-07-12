@@ -1,4 +1,5 @@
-import { Loading } from '@umami/react-zen';
+import {  } from '@umami/react-zen';
+import { WaterLoader } from '@/components/common/WaterLoader';
 import { createContext, type ReactNode } from 'react';
 import { useUserQuery } from '@/components/hooks/queries/useUserQuery';
 import type { User } from '@/generated/prisma/client';
@@ -9,7 +10,7 @@ export function UserProvider({ userId, children }: { userId: string; children: R
   const { data: user, isFetching, isLoading } = useUserQuery(userId);
 
   if (isFetching && isLoading) {
-    return <Loading placement="absolute" />;
+    return <WaterLoader />;
   }
 
   if (!user) {

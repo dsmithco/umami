@@ -1,5 +1,6 @@
 'use client';
-import { Loading } from '@umami/react-zen';
+import {  } from '@umami/react-zen';
+import { WaterLoader } from '@/components/common/WaterLoader';
 import { createContext, type ReactNode } from 'react';
 import { usePixelQuery } from '@/components/hooks/queries/usePixelQuery';
 import type { Pixel } from '@/generated/prisma/client';
@@ -10,7 +11,7 @@ export function PixelProvider({ pixelId, children }: { pixelId?: string; childre
   const { data: pixel, isLoading, isFetching } = usePixelQuery(pixelId);
 
   if (isFetching && isLoading) {
-    return <Loading placement="absolute" />;
+    return <WaterLoader />;
   }
 
   if (!pixel) {

@@ -1,16 +1,5 @@
-import {
-  Button,
-  Column,
-  Form,
-  FormField,
-  FormSubmitButton,
-  Grid,
-  Icon,
-  Label,
-  Loading,
-  Row,
-  TextField,
-} from '@umami/react-zen';
+import { Button, Column, Form, FormField, FormSubmitButton, Grid, Icon, Label, Row, TextField } from '@umami/react-zen';
+import { WaterLoader } from '@/components/common/WaterLoader';
 import { useState } from 'react';
 import { useConfig, useLinkQuery, useMessages } from '@/components/hooks';
 import { useUpdateQuery } from '@/components/hooks/queries/useUpdateQuery';
@@ -67,7 +56,7 @@ export function LinkEditForm({
   };
 
   if (linkId && isLoading) {
-    return <Loading placement="absolute" />;
+    return <WaterLoader />;
   }
 
   return (

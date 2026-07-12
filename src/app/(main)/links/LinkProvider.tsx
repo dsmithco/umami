@@ -1,5 +1,6 @@
 'use client';
-import { Loading } from '@umami/react-zen';
+import {  } from '@umami/react-zen';
+import { WaterLoader } from '@/components/common/WaterLoader';
 import { createContext, type ReactNode } from 'react';
 import { useLinkQuery } from '@/components/hooks/queries/useLinkQuery';
 import type { Link } from '@/generated/prisma/client';
@@ -10,7 +11,7 @@ export function LinkProvider({ linkId, children }: { linkId?: string; children: 
   const { data: link, isLoading, isFetching } = useLinkQuery(linkId);
 
   if (isFetching && isLoading) {
-    return <Loading placement="absolute" />;
+    return <WaterLoader />;
   }
 
   if (!link) {

@@ -1,19 +1,5 @@
-import {
-  Button,
-  Checkbox,
-  Column,
-  Form,
-  FormField,
-  FormSubmitButton,
-  Grid,
-  Label,
-  ListSeparator,
-  Loading,
-  Row,
-  Switch,
-  Text,
-  TextField,
-} from '@umami/react-zen';
+import { Button, Checkbox, Column, Form, FormField, FormSubmitButton, Grid, Label, ListSeparator, Row, Switch, Text, TextField } from '@umami/react-zen';
+import { WaterLoader } from '@/components/common/WaterLoader';
 import { useEffect, useState } from 'react';
 import { useApi, useConfig, useMessages, useModified } from '@/components/hooks';
 import { ThemeModeSelector } from '@/components/input/ThemeModeSelector';
@@ -98,7 +84,7 @@ export function ShareEditForm({
   };
 
   if (isLoading) {
-    return <Loading placement="absolute" />;
+    return <WaterLoader />;
   }
 
   const url = isEditing ? getUrl(share?.slug || '') : null;

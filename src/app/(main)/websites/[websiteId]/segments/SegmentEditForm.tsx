@@ -1,13 +1,5 @@
-import {
-  Button,
-  Form,
-  FormButtons,
-  FormField,
-  FormSubmitButton,
-  Label,
-  Loading,
-  TextField,
-} from '@umami/react-zen';
+import { Button, Form, FormButtons, FormField, FormSubmitButton, Label, TextField } from '@umami/react-zen';
+import { WaterLoader } from '@/components/common/WaterLoader';
 import { useEffect, useState } from 'react';
 import { useMessages, useUpdateQuery, useWebsiteSegmentQuery } from '@/components/hooks';
 import { FieldFilters } from '@/components/input/FieldFilters';
@@ -63,7 +55,7 @@ export function SegmentEditForm({
   };
 
   if (segmentId && !data) {
-    return <Loading placement="absolute" />;
+    return <WaterLoader />;
   }
 
   return (

@@ -1,7 +1,8 @@
-import { Column, type ColumnProps, Loading } from '@umami/react-zen';
+import { Column, type ColumnProps } from '@umami/react-zen';
 import type { ReactNode } from 'react';
 import { Empty } from '@/components/common/Empty';
 import { ErrorMessage } from '@/components/common/ErrorMessage';
+import { WaterLoader } from '@/components/common/WaterLoader';
 
 export interface LoadingPanelProps extends ColumnProps {
   data?: any;
@@ -33,7 +34,7 @@ export function LoadingPanel({
   if (isLoading || isFetching) {
     return (
       <Column position="relative" height="100%" width="100%" {...props}>
-        <Loading icon={loadingIcon} placement={loadingPlacement} />
+        <WaterLoader placement={loadingPlacement} />
       </Column>
     );
   }

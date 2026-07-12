@@ -1,5 +1,6 @@
 'use client';
-import { Loading } from '@umami/react-zen';
+import {  } from '@umami/react-zen';
+import { WaterLoader } from '@/components/common/WaterLoader';
 import { createContext, type ReactNode } from 'react';
 import { useTeamQuery } from '@/components/hooks/queries/useTeamQuery';
 import type { Team } from '@/generated/prisma/client';
@@ -10,7 +11,7 @@ export function TeamProvider({ teamId, children }: { teamId?: string; children: 
   const { data: team, isLoading, isFetching } = useTeamQuery(teamId);
 
   if (isFetching && isLoading) {
-    return <Loading placement="absolute" />;
+    return <WaterLoader />;
   }
 
   if (!team) {

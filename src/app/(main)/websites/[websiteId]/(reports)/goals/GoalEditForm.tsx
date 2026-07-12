@@ -1,15 +1,5 @@
-import {
-  Button,
-  Column,
-  Form,
-  FormButtons,
-  FormField,
-  FormSubmitButton,
-  Grid,
-  Label,
-  Loading,
-  TextField,
-} from '@umami/react-zen';
+import { Button, Column, Form, FormButtons, FormField, FormSubmitButton, Grid, Label, TextField } from '@umami/react-zen';
+import { WaterLoader } from '@/components/common/WaterLoader';
 import { useMessages, useMobile, useReportQuery, useUpdateQuery } from '@/components/hooks';
 import { ActionSelect } from '@/components/input/ActionSelect';
 import { LookupField } from '@/components/input/LookupField';
@@ -45,7 +35,7 @@ export function GoalEditForm({
   };
 
   if (id && !data) {
-    return <Loading placement="absolute" />;
+    return <WaterLoader />;
   }
 
   const defaultValues = {

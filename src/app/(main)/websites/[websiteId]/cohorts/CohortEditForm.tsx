@@ -1,15 +1,5 @@
-import {
-  Button,
-  Column,
-  Form,
-  FormButtons,
-  FormField,
-  FormSubmitButton,
-  Grid,
-  Label,
-  Loading,
-  TextField,
-} from '@umami/react-zen';
+import { Button, Column, Form, FormButtons, FormField, FormSubmitButton, Grid, Label, TextField } from '@umami/react-zen';
+import { WaterLoader } from '@/components/common/WaterLoader';
 import { useEffect, useState } from 'react';
 import { useMessages, useUpdateQuery, useWebsiteCohortQuery } from '@/components/hooks';
 import { ActionSelect } from '@/components/input/ActionSelect';
@@ -67,7 +57,7 @@ export function CohortEditForm({
   };
 
   if (cohortId && !data) {
-    return <Loading placement="absolute" />;
+    return <WaterLoader />;
   }
 
   const defaultValues = {

@@ -1,15 +1,5 @@
-import {
-  Box,
-  Button,
-  Form,
-  FormField,
-  FormSubmitButton,
-  ListItem,
-  Loading,
-  Row,
-  Select,
-  TextField,
-} from '@umami/react-zen';
+import { Box, Button, Form, FormField, FormSubmitButton, ListItem, Row, Select, TextField } from '@umami/react-zen';
+import { WaterLoader } from '@/components/common/WaterLoader';
 import { useBoardQuery, useMessages, useNavigation, useUpdateQuery } from '@/components/hooks';
 import { LinkSelect } from '@/components/input/LinkSelect';
 import { PixelSelect } from '@/components/input/PixelSelect';
@@ -83,7 +73,7 @@ export function BoardEditForm({
   };
 
   if (boardId && isLoading) {
-    return <Loading placement="absolute" />;
+    return <WaterLoader />;
   }
 
   return (

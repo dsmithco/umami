@@ -1,19 +1,5 @@
-import {
-  Button,
-  Column,
-  Form,
-  FormButtons,
-  FormField,
-  FormFieldArray,
-  FormSubmitButton,
-  Grid,
-  Icon,
-  ListSeparator,
-  Loading,
-  Row,
-  Text,
-  TextField,
-} from '@umami/react-zen';
+import { Button, Column, Form, FormButtons, FormField, FormFieldArray, FormSubmitButton, Grid, Icon, ListSeparator, Row, Text, TextField } from '@umami/react-zen';
+import { WaterLoader } from '@/components/common/WaterLoader';
 import { Fragment, useState } from 'react';
 import { useApi, useMessages, useMobile, useReportQuery, useUpdateQuery } from '@/components/hooks';
 import { Plus, X } from '@/components/icons';
@@ -183,7 +169,7 @@ export function FunnelEditForm({
   };
 
   if (id && isLoading) {
-    return <Loading placement="absolute" />;
+    return <WaterLoader />;
   }
 
   const defaultValues = {

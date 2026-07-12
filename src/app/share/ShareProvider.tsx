@@ -1,5 +1,6 @@
 'use client';
-import { Loading } from '@umami/react-zen';
+import {  } from '@umami/react-zen';
+import { WaterLoader } from '@/components/common/WaterLoader';
 import { usePathname, useRouter } from 'next/navigation';
 import { createContext, type ReactNode, useEffect } from 'react';
 import { useShareTokenQuery } from '@/components/hooks';
@@ -87,7 +88,7 @@ export function ShareProvider({ slug, children }: { slug: string; children: Reac
   }, [slug]);
 
   if ((isFetching && isLoading) || (share && !isShareReady)) {
-    return <Loading placement="absolute" />;
+    return <WaterLoader />;
   }
 
   if (!share || !isShareReady || shouldRedirect) {

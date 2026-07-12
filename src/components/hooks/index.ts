@@ -46,6 +46,7 @@ export * from './queries/useRevenueMetricsQuery';
 export * from './queries/useRevenueSessionsQuery';
 export * from './queries/useRevenueStatsQuery';
 export * from './queries/useSavedReplaysQuery';
+export * from './queries/useSeoReportsQuery';
 export * from './queries/useSessionActivityQuery';
 export * from './queries/useSessionDataActivityStatsQuery';
 export * from './queries/useSessionDataPivotQuery';

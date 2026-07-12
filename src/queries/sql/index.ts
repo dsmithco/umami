@@ -15,6 +15,7 @@ export * from './events/getEventExpandedMetrics';
 export * from './events/getEventMetrics';
 export * from './events/getEventStats';
 export * from './events/getEventUsage';
+export * from './events/getSeoReportEvents';
 export * from './events/getWebsiteEvents';
 export * from './events/saveEvent';
 export * from './getActiveVisitors';

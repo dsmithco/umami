@@ -2,7 +2,45 @@ import { z } from 'zod';
 import { getQueryFilters, parseRequest } from '@/lib/request';
 import { json, unauthorized } from '@/lib/response';
 import { canViewWebsite } from '@/permissions';
+import { getWebsite } from '@/queries/prisma';
 import { getSeoReportEvents, type SeoReportEventRow } from '@/queries/sql';
+
+interface GscWeek {
+  weekStart: string;
+  clicks: number;
+  impressions: number;
+}
+
+// Deep Google Search Console weekly history comes from the n8n gscd-backed
+// endpoint (Umami stores only per-run snapshots as events; the ~26-week daily
+// history lives behind Search Console). Degrades to [] if unconfigured or the
+// endpoint is down, so the reports page never fails on it.
+async function fetchGscWeekly(websiteId: string): Promise<GscWeek[]> {
+  const url = process.env.SEO_GSC_WEBHOOK_URL;
+  const secret = process.env.SEO_GSC_WEBHOOK_SECRET;
+
+  if (!url || !secret) {
+    return [];
+  }
+
+  const website = await getWebsite(websiteId);
+  const seo = ((website?.seoConfig as Record<string, unknown>) ?? {}) as { gscProperty?: string };
+
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-report-secret': secret },
+    body: JSON.stringify({ gscProperty: seo.gscProperty, site: website?.domain, days: 182 }),
+    signal: AbortSignal.timeout(15000),
+  }).catch(() => null);
+
+  if (!res?.ok) {
+    return [];
+  }
+
+  const body = await res.json().catch(() => null);
+
+  return body?.ok && Array.isArray(body.series) ? (body.series as GscWeek[]) : [];
+}
 
 interface SeoEvent {
   date: Date;
@@ -49,12 +87,16 @@ export async function GET(
   }
 
   const filters = await getQueryFilters(query, websiteId);
-  const rows = await getSeoReportEvents(websiteId, filters);
+  const [rows, gscWeekly] = await Promise.all([
+    getSeoReportEvents(websiteId, filters),
+    fetchGscWeekly(websiteId),
+  ]);
   const events = pivot(rows);
 
   const byName = (name: string) => events.filter(event => event.name === name);
 
   return json({
+    gscWeekly,
     rankings: byName('visibility_keyword').map(({ date, data }) => ({
       date,
       keyword: String(data.keyword ?? ''),

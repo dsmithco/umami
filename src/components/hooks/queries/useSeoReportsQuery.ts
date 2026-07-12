@@ -26,12 +26,19 @@ export interface SeoSubmission {
   llmsTxtOk: number;
 }
 
+export interface SeoGscWeek {
+  weekStart: string;
+  clicks: number;
+  impressions: number;
+}
+
 export interface SeoReportsData {
   rankings: SeoRanking[];
   awareness: SeoAiResult[];
   discovery: SeoAiResult[];
   submissions: SeoSubmission[];
   rollups: { date: string; data: Record<string, string | number> }[];
+  gscWeekly: SeoGscWeek[];
 }
 
 export function useSeoReportsQuery(

@@ -9,6 +9,7 @@ type SeoConfig = {
   aiQueries?: SeoAiQuery[];
   orgContext?: string;
   gscProperty?: string;
+  reportRecipients?: string[];
 };
 
 function toQueryLines(queries: SeoAiQuery[] = []) {
@@ -40,6 +41,18 @@ function parseLines(text: string) {
     .filter(Boolean);
 }
 
+// Keep only well-formed, de-duplicated addresses. The server also validates
+// (z.string().email()), and because the whole config is saved in one request,
+// filtering here prevents one bad line from blocking the entire save.
+function parseEmails(text: string) {
+  const seen = new Set<string>();
+
+  return parseLines(text)
+    .map(line => line.toLowerCase())
+    .filter(line => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(line))
+    .filter(email => (seen.has(email) ? false : (seen.add(email), true)));
+}
+
 export function WebsiteSeoSettings({ websiteId }: { websiteId: string }) {
   const website = useWebsite();
   const { t, messages } = useMessages();
@@ -50,12 +63,16 @@ export function WebsiteSeoSettings({ websiteId }: { websiteId: string }) {
   const [aiQueries, setAiQueries] = useState(toQueryLines(config.aiQueries));
   const [orgContext, setOrgContext] = useState(config.orgContext ?? '');
   const [gscProperty, setGscProperty] = useState(config.gscProperty ?? '');
+  const [reportRecipients, setReportRecipients] = useState(
+    config.reportRecipients?.join('\n') ?? '',
+  );
 
   useEffect(() => {
     setKeywords(config.keywords?.join('\n') ?? '');
     setAiQueries(toQueryLines(config.aiQueries));
     setOrgContext(config.orgContext ?? '');
     setGscProperty(config.gscProperty ?? '');
+    setReportRecipients(config.reportRecipients?.join('\n') ?? '');
     // Only resync when a different website loads, not on every refetch,
     // so an in-progress edit is never clobbered.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -68,6 +85,7 @@ export function WebsiteSeoSettings({ websiteId }: { websiteId: string }) {
         aiQueries: parseQueryLines(aiQueries),
         orgContext,
         gscProperty,
+        reportRecipients: parseEmails(reportRecipients),
       },
       {
         onSuccess: async () => {
@@ -116,6 +134,15 @@ export function WebsiteSeoSettings({ websiteId }: { websiteId: string }) {
           onChange={setGscProperty}
           placeholder="https://example.com/"
           style={{ maxWidth: '360px' }}
+        />
+      </Column>
+      <Column gap="1">
+        <Label>Report email recipients (one per line, BCC'd on every report)</Label>
+        <TextField
+          value={reportRecipients}
+          onChange={setReportRecipients}
+          asTextArea
+          placeholder={'owner@example.com\nmarketing@example.com'}
         />
       </Column>
       <Row>

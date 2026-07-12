@@ -24,6 +24,7 @@ const schema = z.object({
   localFocus: z.boolean().optional(),
   gscConnected: z.boolean().optional(),
   notes: z.string().max(10000).optional(),
+  reportRecipients: z.array(z.string().email().max(320)).max(20).optional(),
 });
 
 export async function GET(

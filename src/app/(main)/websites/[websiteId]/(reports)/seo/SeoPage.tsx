@@ -7,6 +7,7 @@ import { type SeoReportsData, useMessages, useSeoReportsQuery } from '@/componen
 import { MetricCard } from '@/components/metrics/MetricCard';
 import { MetricsBar } from '@/components/metrics/MetricsBar';
 import { AiVisibility } from './AiVisibility';
+import { GscTrends } from './GscTrends';
 import { groupRuns } from './lib';
 import { RunReportButtons } from './RunReportButtons';
 import { SearchRankings } from './SearchRankings';
@@ -66,7 +67,8 @@ export function SeoPage({ websiteId }: { websiteId: string }) {
     !data.rankings.length &&
     !data.awareness.length &&
     !data.discovery.length &&
-    !data.submissions.length;
+    !data.submissions.length &&
+    !data.gscWeekly?.length;
 
   return (
     <Column gap="3">
@@ -95,6 +97,7 @@ export function SeoPage({ websiteId }: { websiteId: string }) {
                 ))}
               </MetricsBar>
             )}
+            <GscTrends gscWeekly={data.gscWeekly ?? []} startAt={startAt} endAt={endAt} />
             <SearchRankings rankings={data.rankings} />
             <AiVisibility
               awareness={data.awareness}

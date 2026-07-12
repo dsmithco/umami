@@ -41,16 +41,19 @@ function parseLines(text: string) {
     .filter(Boolean);
 }
 
-// Keep only well-formed, de-duplicated addresses. The server also validates
-// (z.string().email()), and because the whole config is saved in one request,
-// filtering here prevents one bad line from blocking the entire save.
+// Keep only well-formed, de-duplicated addresses, and enforce the same caps
+// as the server schema (max 20 addresses, max 320 chars each). The whole SEO
+// config saves in one request, so a value the server rejects would 400 the
+// entire save and drop unrelated edits — filtering here prevents that.
 function parseEmails(text: string) {
   const seen = new Set<string>();
 
-  return parseLines(text)
-    .map(line => line.toLowerCase())
-    .filter(line => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(line))
-    .filter(email => (seen.has(email) ? false : (seen.add(email), true)));
+  return text
+    .split(/[\n,]/)
+    .map(line => line.trim().toLowerCase())
+    .filter(line => line.length <= 320 && /^[^\s@,]+@[^\s@,]+\.[^\s@,]{2,}$/.test(line))
+    .filter(email => (seen.has(email) ? false : (seen.add(email), true)))
+    .slice(0, 20);
 }
 
 export function WebsiteSeoSettings({ websiteId }: { websiteId: string }) {

@@ -30,6 +30,17 @@ export function useWebsiteNavItems(websiteId: string) {
 
   const items = [
     {
+      label: 'Search & AI',
+      items: [
+        {
+          id: 'seo',
+          label: 'Reports',
+          icon: <Sparkles />,
+          path: renderPath('/seo'),
+        },
+      ],
+    },
+    {
       label: t(labels.traffic),
       items: [
         {
@@ -154,12 +165,6 @@ export function useWebsiteNavItems(websiteId: string) {
           label: t(labels.attribution),
           icon: <Network />,
           path: renderPath('/attribution'),
-        },
-        {
-          id: 'seo',
-          label: 'Search & AI',
-          icon: <Sparkles />,
-          path: renderPath('/seo'),
         },
       ],
     },

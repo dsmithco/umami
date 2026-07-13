@@ -49,7 +49,7 @@ export function SessionPropertyChart({
                   {
                     label: t(labels.visitors),
                     values: chartData.map(row => row.values.sessions),
-                    backgroundColor: 'rgba(59, 130, 246, 0.80)',
+                    backgroundColor: 'rgba(13, 148, 136, 0.80)',
                   },
                   {
                     label: t(labels.visits),

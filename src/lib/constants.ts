@@ -234,32 +234,33 @@ export const ROLE_PERMISSIONS = {
 
 export const THEME_COLORS = {
   light: {
-    primary: '#2680eb',
+    primary: '#0d9488',
     text: '#838383',
     line: '#d9d9d9',
     fill: '#f9f9f9',
   },
   dark: {
-    primary: '#2680eb',
+    primary: '#0fa896',
     text: '#7b7b7b',
     line: '#3a3a3a',
     fill: '#191919',
   },
 } as const;
 
+// Categorical palette anchored on the Gray Sand brand (teal, blue, amber lead)
 export const CHART_COLORS = [
-  '#2680eb',
-  '#9256d9',
-  '#44b556',
-  '#e68619',
-  '#e34850',
-  '#f7bd12',
-  '#01bad7',
-  '#6734bc',
-  '#89c541',
-  '#ffc301',
-  '#ec1562',
-  '#ffec16',
+  '#0d9488', // teal (brand)
+  '#2a78d6', // blue
+  '#b45309', // amber
+  '#9256d9', // violet
+  '#e34850', // red
+  '#65a30d', // green
+  '#db2777', // pink
+  '#0891b2', // cyan
+  '#ca8a04', // gold
+  '#4f46e5', // indigo
+  '#c2410c', // rust
+  '#7c3aed', // purple
 ];
 
 export const DOMAIN_REGEX =

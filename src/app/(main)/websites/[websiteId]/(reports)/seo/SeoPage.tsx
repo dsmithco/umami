@@ -98,7 +98,7 @@ export function SeoPage({ websiteId }: { websiteId: string }) {
               </MetricsBar>
             )}
             <GscTrends gscWeekly={data.gscWeekly ?? []} startAt={startAt} endAt={endAt} />
-            <SearchRankings rankings={data.rankings} />
+            <SearchRankings rankings={data.rankings} startAt={startAt} endAt={endAt} />
             <AiVisibility
               awareness={data.awareness}
               discovery={data.discovery}

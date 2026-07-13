@@ -72,7 +72,7 @@ export function Chart({
       return;
     }
 
-    if (type === 'bar') {
+    if (type === 'bar' || type === 'line') {
       const { datasetIndex } = item;
       const meta = chart.current.getDatasetMeta(datasetIndex);
 

@@ -105,7 +105,7 @@ export function SeoPage({ websiteId }: { websiteId: string }) {
               startAt={startAt}
               endAt={endAt}
             />
-            <SeoSubmissions submissions={data.submissions} />
+            <SeoSubmissions submissions={data.submissions} submissionUrls={data.submissionUrls} />
           </Column>
         )}
       </LoadingPanel>

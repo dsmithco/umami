@@ -26,6 +26,13 @@ export interface SeoSubmission {
   llmsTxtOk: number;
 }
 
+export interface SeoSubmissionUrl {
+  date: string;
+  url: string;
+  engine: string;
+  accepted: number;
+}
+
 export interface SeoGscWeek {
   weekStart: string;
   clicks: number;
@@ -37,6 +44,7 @@ export interface SeoReportsData {
   awareness: SeoAiResult[];
   discovery: SeoAiResult[];
   submissions: SeoSubmission[];
+  submissionUrls: SeoSubmissionUrl[];
   rollups: { date: string; data: Record<string, string | number> }[];
   gscWeekly: SeoGscWeek[];
 }

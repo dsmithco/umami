@@ -11,6 +11,7 @@ export const SEO_REPORT_EVENT_NAMES = [
   'ai_awareness',
   'ai_discovery',
   'search_submission',
+  'search_submission_url',
 ] as const;
 
 export interface SeoReportEventRow {

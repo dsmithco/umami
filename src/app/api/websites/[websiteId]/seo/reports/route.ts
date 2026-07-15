@@ -126,6 +126,12 @@ export async function GET(
       robotsOk: Number(data.robots_ok ?? 0),
       llmsTxtOk: Number(data.llms_txt_ok ?? 0),
     })),
+    submissionUrls: byName('search_submission_url').map(({ date, data }) => ({
+      date,
+      url: String(data.url ?? ''),
+      engine: String(data.engine ?? ''),
+      accepted: Number(data.accepted ?? 0),
+    })),
     rollups: byName('visibility_report').map(({ date, data }) => ({ date, data })),
   });
 }

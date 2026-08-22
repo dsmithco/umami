@@ -56,14 +56,21 @@ export function TechnicalReadiness({ readiness }: { readiness: SeoReadinessRun[]
   const latest = runs.at(-1);
   const previous = runs.at(-2);
 
-  const history = useMemo(
-    () =>
-      [...runs]
-        .reverse()
-        .slice(0, MAX_ROWS)
-        .map((run, id) => ({ id, ...run })),
-    [runs],
-  );
+  // One row per day, the last run of that day. The harness can run the check
+  // several times while somebody is fixing a site, and three identical dates
+  // stacked in a table reads as a bug.
+  const history = useMemo(() => {
+    const byDay = new Map<string, SeoReadinessRun>();
+
+    for (const run of runs) {
+      byDay.set(new Date(run.date).toISOString().slice(0, 10), run);
+    }
+
+    return [...byDay.values()]
+      .reverse()
+      .slice(0, MAX_ROWS)
+      .map((run, id) => ({ id, ...run }));
+  }, [runs]);
 
   if (!latest) {
     return null;

@@ -12,6 +12,7 @@ import { groupRuns } from './lib';
 import { RunReportButtons } from './RunReportButtons';
 import { SearchRankings } from './SearchRankings';
 import { SeoSubmissions } from './SeoSubmissions';
+import { TechnicalReadiness } from './TechnicalReadiness';
 
 const WINDOW_DAYS = 180;
 
@@ -68,6 +69,7 @@ export function SeoPage({ websiteId }: { websiteId: string }) {
     !data.awareness.length &&
     !data.discovery.length &&
     !data.submissions.length &&
+    !data.readiness?.length &&
     !data.gscWeekly?.length;
 
   return (
@@ -97,6 +99,7 @@ export function SeoPage({ websiteId }: { websiteId: string }) {
                 ))}
               </MetricsBar>
             )}
+            <TechnicalReadiness readiness={data.readiness ?? []} />
             <GscTrends gscWeekly={data.gscWeekly ?? []} startAt={startAt} endAt={endAt} />
             <SearchRankings rankings={data.rankings} startAt={startAt} endAt={endAt} />
             <AiVisibility

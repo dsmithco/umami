@@ -133,5 +133,21 @@ export async function GET(
       accepted: Number(data.accepted ?? 0),
     })),
     rollups: byName('visibility_report').map(({ date, data }) => ({ date, data })),
+    readiness: byName('readiness_report').map(({ date, data }) => ({
+      date,
+      overall: { score: Number(data.overall_score ?? 0), grade: String(data.overall_grade ?? '') },
+      categories: ['seo', 'social', 'ai', 'security'].reduce(
+        (acc, key) => {
+          const score = data[`${key}_score`];
+
+          if (score !== undefined) {
+            acc[key] = { score: Number(score), grade: String(data[`${key}_grade`] ?? '') };
+          }
+
+          return acc;
+        },
+        {} as Record<string, { score: number; grade: string }>,
+      ),
+    })),
   });
 }

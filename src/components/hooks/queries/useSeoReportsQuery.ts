@@ -39,6 +39,17 @@ export interface SeoGscWeek {
   impressions: number;
 }
 
+export interface SeoReadinessGrade {
+  score: number;
+  grade: string;
+}
+
+export interface SeoReadinessRun {
+  date: string;
+  overall: SeoReadinessGrade;
+  categories: Record<string, SeoReadinessGrade>;
+}
+
 export interface SeoReportsData {
   rankings: SeoRanking[];
   awareness: SeoAiResult[];
@@ -47,6 +58,7 @@ export interface SeoReportsData {
   submissionUrls: SeoSubmissionUrl[];
   rollups: { date: string; data: Record<string, string | number> }[];
   gscWeekly: SeoGscWeek[];
+  readiness: SeoReadinessRun[];
 }
 
 export function useSeoReportsQuery(

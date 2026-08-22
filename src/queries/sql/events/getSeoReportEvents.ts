@@ -12,6 +12,9 @@ export const SEO_REPORT_EVENT_NAMES = [
   'ai_discovery',
   'search_submission',
   'search_submission_url',
+  // Emitted by bin/site-health.py in the graysandtech-harness: one per site
+  // per run, carrying a score and a letter for SEO, social, AI and security.
+  'readiness_report',
 ] as const;
 
 export interface SeoReportEventRow {
